@@ -1,0 +1,125 @@
+Software Requirements Specification (SRS) for SkillSwap Mobile Application
+1. Introduction
+1.1 Purpose
+The purpose of this document is to define the functional and non-functional requirements for the SkillSwap mobile application. SkillSwap provides a peer-to-peer platform where users can exchange skills without monetary transactions. It allows students and individuals to both learn new skills and offer their own expertise in return.
+
+1.2 Scope
+The SkillSwap application will enable users to:
+
+Create and manage personal profiles.
+
+Post and search skill offers.
+
+Book skill exchange sessions.
+
+Rate and review users after sessions.
+
+Report inappropriate content.
+
+Out of scope (initial release):
+
+In-app payments.
+
+Real-time chat or video calls.
+
+1.3 Definitions and Acronyms
+Tutor – A user offering a skill.
+
+Learner – A user seeking a skill.
+
+SkillSwap – The act of trading skills without monetary exchange.
+
+CRUD – Create, Read, Update, Delete operations.
+
+MVP – Minimum Viable Product.
+
+UML – Unified Modeling Language.
+
+2. Overall Description
+2.1 User Roles
+Student (Tutor/Learner)
+
+Can act as both tutor and learner.
+
+Can create/edit profile, post skills, request skills, and book sessions.
+
+Can leave ratings and reviews.
+
+Admin
+
+Can view all user data.
+
+Can remove inappropriate content.
+
+Can suspend/delete accounts.
+
+2.2 User Stories
+As a learner, I want to filter tutors by skill and rating, so I can find reliable help.
+
+As a tutor, I want to set my available time slots, so learners book me only when I’m free.
+
+As a student, I want to view session history to track my commitments.
+
+As an admin, I want to flag and remove inappropriate offers to keep the platform safe.
+
+3. Functional Requirements
+User registration and secure login/logout.
+
+Profile creation/editing with bio, skills, and profile picture.
+
+Post new skill offers with title, description, and category.
+
+Search and filter skill offers.
+
+Book sessions with time slots.
+
+Notifications for bookings.
+
+Ratings and reviews after completed sessions.
+
+Average rating display on profiles.
+
+Cancel sessions or delete offers.
+
+Admin moderation of users and content.
+
+Persistent data storage in database.
+
+Reporting mechanism for inappropriate content.
+
+4. Non-Functional Requirements
+Usability: Simple UI, skill posting in ≤3 taps.
+
+Performance: Screen load time ≤2s on Wi-Fi.
+
+Security: Encrypted passwords, HTTPS communication.
+
+Reliability: 99.9% uptime, daily backups.
+
+5. Database Schema
+| Collection   | Fields                                                                 | Description        |
+| ------------ | ---------------------------------------------------------------------- | ------------------ |
+| **Users**    | \_id, email, passwordHash, name, bio, profilePic, skills\[], avgRating | Stores user info   |
+| **Offers**   | \_id, title, description, category, createdBy, createdAt               | Skill offers       |
+| **Sessions** | \_id, offerId, tutorId, learnerId, scheduledTime, status               | Booking records    |
+| **Reviews**  | \_id, fromUser, toUser, rating, comment, createdAt                     | Ratings & feedback |
+
+7. MVP Frontend (React Native)
+Login/Signup Screen – Simple forms with dummy login data.
+
+Home Feed Screen – Scrollable list of skill cards.
+
+Create Post Screen – Input form for new skill offers.
+
+Profile Screen – Displays personal info, skills, and reviews.
+
+8. Submission
+GitHub repo: skillswap-mvp
+
+Folder A1 contains:
+
+SRS Document
+
+UML diagrams
+
+Code in main branch with README.md

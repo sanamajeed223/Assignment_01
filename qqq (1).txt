@@ -1,0 +1,96 @@
++------------------+
+|      User        |
++------------------+
+| - id             |
+| - email          |
+| - passwordHash   |
+| - name           |
+| - bio            |
+| - profilePic     |
+| - skills[]       |
+| - avgRating      |
++------------------+
+| +register()      |
+| +login()         |
+| +editProfile()   |
+| +rateUser()      |
+| +reportContent() |
++------------------+
+
+         ?
+         |
+         | 1
+         |
+         | *
++------------------+
+|     Offer        |
++------------------+
+| - id             |
+| - title          |
+| - description    |
+| - category       |
+| - createdBy      |
+| - createdAt      |
++------------------+
+| +createOffer()   |
+| +deleteOffer()   |
+| +searchOffers()  |
++------------------+
+
+         ?
+         |
+         | 1
+         |
+         | *
++------------------+
+|    Session       |
++------------------+
+| - id             |
+| - offerId        |
+| - tutorId        |
+| - learnerId      |
+| - scheduledTime  |
+| - status         |
++------------------+
+| +bookSession()   |
+| +cancelSession() |
+| +viewHistory()   |
++------------------+
+
+         ?
+         |
+         | 1
+         |
+         | *
++------------------+
+|    Review        |
++------------------+
+| - id             |
+| - fromUser       |
+| - toUser         |
+| - rating         |
+| - comment        |
+| - createdAt      |
++------------------+
+| +submitReview()  |
++------------------+
+
++------------------+
+|     Admin        |
++------------------+
+| - id             |
+| - email          |
+| - privileges     |
++------------------+
+| +moderateContent()|
+| +suspendUser()   |
+| +deleteUser()    |
+
+Relationship Highlights
+User–Offer: A user can create multiple skill offers.
+
+User–Session: Users can participate as either tutor or learner.
+
+User–Review: Users can review each other post-session.
+
+Admin: Oversees moderation and user management.
